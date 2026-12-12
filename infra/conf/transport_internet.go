@@ -34,10 +34,11 @@ func (p TransportProtocol) Build() (string, error) {
 		return "", errors.PrintRemovedFeatureError("HTTP transport (without header padding, etc.)", "XHTTP stream-one H2 & H3")
 	case "quic":
 		return "", errors.PrintRemovedFeatureError("QUIC transport (without web service, etc.)", "XHTTP stream-one H3")
-	case "hysteria":
-		return "hysteria", nil
-	case "masque":
-		return "masque", nil
+	case "hysteria", "masque":
+		if !optionalProxyTransports {
+			return "", errors.New("transport is unavailable in this build: ", p)
+		}
+		return strings.ToLower(string(p)), nil
 	case "xdrive":
 		return "xdrive", nil
 	default:

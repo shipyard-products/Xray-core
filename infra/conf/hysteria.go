@@ -1,3 +1,5 @@
+//go:build !xconnect_slim
+
 package conf
 
 import (
@@ -72,4 +74,9 @@ func (c *HysteriaServerConfig) Build() (proto.Message, error) {
 	}
 
 	return config, nil
+}
+
+func init() {
+	inboundConfigLoader.cache["hysteria"] = func() interface{} { return new(HysteriaServerConfig) }
+	outboundConfigLoader.cache["hysteria"] = func() interface{} { return new(HysteriaClientConfig) }
 }

@@ -1,3 +1,5 @@
+//go:build !xconnect_slim
+
 package conf
 
 import (
@@ -254,4 +256,9 @@ func (v *ShadowsocksClientConfig) Build() (proto.Message, error) {
 	config.Server = ss
 
 	return config, nil
+}
+
+func init() {
+	inboundConfigLoader.cache["shadowsocks"] = func() interface{} { return new(ShadowsocksServerConfig) }
+	outboundConfigLoader.cache["shadowsocks"] = func() interface{} { return new(ShadowsocksClientConfig) }
 }

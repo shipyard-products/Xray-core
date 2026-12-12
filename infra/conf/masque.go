@@ -1,3 +1,5 @@
+//go:build !xconnect_slim
+
 package conf
 
 import (
@@ -100,4 +102,9 @@ func (c *MasqueServerConfig) Build() (proto.Message, error) {
 		return nil, errors.New(`MASQUE: "mtu" must be between 1280 and 65535`)
 	}
 	return config, nil
+}
+
+func init() {
+	inboundConfigLoader.cache["masque"] = func() interface{} { return new(MasqueServerConfig) }
+	outboundConfigLoader.cache["masque"] = func() interface{} { return new(MasqueClientConfig) }
 }
