@@ -1,3 +1,5 @@
+//go:build !xconnect_slim
+
 package conf
 
 import (
@@ -202,4 +204,16 @@ func (c *TrojanServerConfig) Build() (proto.Message, error) {
 	}
 
 	return config, nil
+}
+
+func init() {
+	inboundConfigLoader.cache["trojan"] = func() interface{} { return new(TrojanServerConfig) }
+	outboundConfigLoader.cache["trojan"] = func() interface{} { return new(TrojanClientConfig) }
+}
+
+func (c *TrojanClientConfig) validateWithoutTransportSecurity() error {
+	if requiresTransportSecurity(c.Servers[0].Address) {
+		return errors.New("trojan without TLS is prohibited unless the server address is a private IP or domain")
+	}
+	return nil
 }

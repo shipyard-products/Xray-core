@@ -1,3 +1,5 @@
+//go:build !xconnect_slim
+
 package conf
 
 import (
@@ -182,4 +184,9 @@ func (c *VMessOutboundConfig) Build() (proto.Message, error) {
 		break
 	}
 	return config, nil
+}
+
+func init() {
+	inboundConfigLoader.cache["vmess"] = func() interface{} { return new(VMessInboundConfig) }
+	outboundConfigLoader.cache["vmess"] = func() interface{} { return new(VMessOutboundConfig) }
 }

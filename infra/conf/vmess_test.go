@@ -1,3 +1,5 @@
+//go:build !xconnect_slim
+
 package conf_test
 
 import (
